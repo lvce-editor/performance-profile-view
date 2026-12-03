@@ -37,8 +37,9 @@ export const parsePerformanceProfile = async (content: string): Promise<Performa
 export const dispose = async (): Promise<void> => {
   const { rpcPromise } = state
   state.rpcPromise = undefined
-  if (rpcPromise) {
-    const rpc = await rpcPromise
-    await rpc.dispose()
+  if (!rpcPromise) {
+    return
   }
+  const rpc = await rpcPromise
+  await rpc.dispose()
 }

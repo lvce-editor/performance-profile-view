@@ -1,5 +1,6 @@
 import type { ViewContext, ViewEvent, VirtualDomViewInstance } from '@lvce-editor/api'
 import { VirtualDomElements, type VirtualDomNode, text } from '@lvce-editor/virtual-dom-worker'
+import * as UiStrings from '../UiStrings/UiStrings.ts'
 
 interface PerformanceProfileEvent {
   readonly category: string
@@ -113,29 +114,22 @@ const render = (profile: PerformanceProfile, filter: string): readonly VirtualDo
     [summaryNode, text(heading)],
     [
       {
-        ariaLabel: 'Filter trace events',
+        ariaLabel: UiStrings.filterLabel,
         childCount: 0,
         className: 'PerformanceProfileFilter',
         inputType: 'search',
         name: 'filter',
         onInput: handleInput,
-        placeholder: 'Filter events, workers, or source URLs',
+        placeholder: UiStrings.filterPlaceholder,
         type: VirtualDomElements.Input,
         value: filter,
       },
     ],
     [
       { ...noticeNode, className: 'PerformanceProfileFilterStatus' },
-      text(`${matchingEvents.length.toLocaleString()} matching events`),
+      text(UiStrings.matchingEvents(matchingEvents.length)),
     ],
-    ...(profile.ignoredEventCount
-      ? [
-          [
-            noticeNode,
-            text(`${profile.ignoredEventCount.toLocaleString()} metadata or unsupported events were omitted.`),
-          ],
-        ]
-      : []),
+    ...(profile.ignoredEventCount ? [[noticeNode, text(UiStrings.omittedEvents(profile.ignoredEventCount))]] : []),
     [
       {
         childCount: Math.ceil(visibleEvents.length / 100),
@@ -145,14 +139,7 @@ const render = (profile: PerformanceProfile, filter: string): readonly VirtualDo
       ...renderEventGroups(visibleEvents, traceStart, traceDuration),
     ],
     ...(visibleEvents.length < matchingEvents.length
-      ? [
-          [
-            noticeNode,
-            text(
-              `Showing the first ${visibleEvents.length.toLocaleString()} events. ${matchingEvents.length.toLocaleString()} events match the current filter.`,
-            ),
-          ],
-        ]
+      ? [[noticeNode, text(UiStrings.visibleEvents(visibleEvents.length, matchingEvents.length))]]
       : []),
   ]
   return [
