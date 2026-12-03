@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "allowImportingTsExtensions": true,
     "allowSyntheticDefaultImports": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
@@ -8,9 +10,9 @@
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "lib": ["esnext", "WebWorker"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "lib": ["esnext", "webworker"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noEmit": true,
     "noImplicitAny": true,
     "noUncheckedSideEffectImports": true,

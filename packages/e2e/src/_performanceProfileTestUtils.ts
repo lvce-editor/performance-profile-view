@@ -1,26 +1,27 @@
 import type { TestApi } from '@lvce-editor/test-with-playwright'
 
+type TraceFileApi = Pick<TestApi, 'FileSystem' | 'Main' | 'Workspace'>
+type TraceAssertionApi = Pick<TestApi, 'expect' | 'FileSystem' | 'Locator' | 'Main' | 'Workspace'>
+
 export const openTrace = async (
-  { FileSystem, Main, Workspace }: TestApi,
+  { FileSystem, Main, Workspace }: TraceFileApi,
   name: string,
   trace: string,
 ): Promise<void> => {
   const directory = await FileSystem.getTmpDir()
   const uri = `${directory}/${name}.trace`
   await FileSystem.writeFile(uri, trace)
-  // The current Electron test runner still exposes setPath at runtime.
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  await Workspace.setPath(directory)
+  await Workspace.setUri(directory)
   await Main.openUri(uri)
 }
 
 export const expectTraceError = async (
-  { expect, FileSystem, Locator, Main, Workspace, ...rest }: TestApi,
+  { expect, FileSystem, Locator, Main, Workspace }: TraceAssertionApi,
   name: string,
   trace: string,
   message: string,
 ): Promise<void> => {
-  await openTrace({ expect, FileSystem, Locator, Main, Workspace, ...rest }, name, trace)
+  await openTrace({ FileSystem, Main, Workspace }, name, trace)
   const error = Locator('.Viewlet.Error')
   await expect(error).toBeVisible()
   await expect(error).toContainText(`Error: ${message}`)
@@ -32,11 +33,9 @@ export const expectUnreadableTraceError = async ({
   Locator,
   Main,
   Workspace,
-}: TestApi): Promise<void> => {
+}: TraceAssertionApi): Promise<void> => {
   const directory = await FileSystem.getTmpDir()
-  // The current Electron test runner still exposes setPath at runtime.
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  await Workspace.setPath(directory)
+  await Workspace.setUri(directory)
   await Main.openUri(`${directory}/missing.trace`)
   const error = Locator('.Viewlet.Error')
   await expect(error).toBeVisible()

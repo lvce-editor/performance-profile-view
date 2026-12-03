@@ -96,10 +96,10 @@ const readMetadataName = (raw: RawEvent): string | undefined => {
 const collectMetadata = (records: readonly EventRecord[], state: ParseState): void => {
   for (const { pid, raw, tid } of records) {
     const metadataName = readMetadataName(raw)
-    if (raw.name === 'process_name' && metadataName) {
+    if (metadataName && raw.name === 'process_name') {
       state.processNames.set(pid, metadataName)
     }
-    if (raw.name === 'thread_name' && metadataName) {
+    if (metadataName && raw.name === 'thread_name') {
       state.threadNames.set(`${pid}:${tid}`, metadataName)
     }
   }

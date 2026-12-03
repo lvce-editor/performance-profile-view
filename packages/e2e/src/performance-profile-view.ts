@@ -1,11 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { openTrace } from './_performanceProfileTestUtils.ts'
 
-export const name = 'performance-profile-view.opens-chromium-trace'
+export const name = 'performance-profile-view'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace }) => {
   await openTrace(
-    api,
+    { FileSystem, Main, Workspace },
     'eslint-worker',
     JSON.stringify({
       traceEvents: [
@@ -15,10 +15,16 @@ export const test: Test = async (api) => {
       ],
     }),
   )
-  await api.expect(api.Locator('.PerformanceProfileView')).toBeVisible()
-  await api.expect(api.Locator('.PerformanceProfileSummary')).toContainText('1 events')
-  await api.expect(api.Locator('.PerformanceProfileEventName')).toHaveText('Lint workspace')
-  await api.expect(api.Locator('.PerformanceProfileEventDetail')).toContainText('ESLint worker')
-  await api.expect(api.Locator('.PerformanceProfileEventBar')).toHaveCount(1)
-  await api.expect(api.Locator('.PerformanceProfileEventDuration')).toHaveText('3.50 ms')
+  const performanceProfileView = Locator('.PerformanceProfileView')
+  await expect(performanceProfileView).toBeVisible()
+  const performanceProfileSummary = Locator('.PerformanceProfileSummary')
+  await expect(performanceProfileSummary).toContainText('1 events')
+  const performanceProfileEventName = Locator('.PerformanceProfileEventName')
+  await expect(performanceProfileEventName).toHaveText('Lint workspace')
+  const performanceProfileEventDetail = Locator('.PerformanceProfileEventDetail')
+  await expect(performanceProfileEventDetail).toContainText('ESLint worker')
+  const performanceProfileEventBar = Locator('.PerformanceProfileEventBar')
+  await expect(performanceProfileEventBar).toHaveCount(1)
+  const performanceProfileEventDuration = Locator('.PerformanceProfileEventDuration')
+  await expect(performanceProfileEventDuration).toHaveText('3.50 ms')
 }
