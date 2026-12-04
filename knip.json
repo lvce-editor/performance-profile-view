@@ -3,8 +3,8 @@
   "exclude": ["exports", "types"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/build.ts", "scripts/computeNodeModulesCacheKey.ts"],
-      "project": ["scripts/**/*.ts"]
+      "entry": ["scripts/build.ts", "scripts/computeNodeModulesCacheKey.ts", "packages/e2e-integration/src/**/*.ts"],
+      "project": ["scripts/**/*.ts", "packages/e2e-integration/src/**/*.ts"]
     },
     "packages/build": {
       "project": ["src/**/*.ts"]
