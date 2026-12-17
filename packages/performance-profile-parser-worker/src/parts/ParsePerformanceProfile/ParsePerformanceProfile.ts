@@ -206,7 +206,7 @@ const processRecord = (record: EventRecord, state: ParseState): void => {
 }
 
 const getDuration = (events: readonly PerformanceProfileEvent[]): number => {
-  const first = events[0]
+  const first = events.at(0)
   let start = first?.start ?? 0
   let end = start
   for (const event of events) {
@@ -242,6 +242,6 @@ export const parsePerformanceProfile = (content: string): PerformanceProfile => 
   if (state.events.length === 0) {
     throw new TypeError('Performance trace contains no supported timeline events')
   }
-  state.events.sort((left, right) => left.start - right.start)
-  return { duration: getDuration(state.events), events: state.events, ignoredEventCount: state.ignoredEventCount }
+  const events = state.events.toSorted((left, right) => left.start - right.start)
+  return { duration: getDuration(events), events, ignoredEventCount: state.ignoredEventCount }
 }
