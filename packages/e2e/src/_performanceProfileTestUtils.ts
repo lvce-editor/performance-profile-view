@@ -3,11 +3,7 @@ import type { TestApi } from '@lvce-editor/test-with-playwright'
 type TraceFileApi = Pick<TestApi, 'FileSystem' | 'Main' | 'Workspace'>
 type TraceAssertionApi = Pick<TestApi, 'expect' | 'FileSystem' | 'Locator' | 'Main' | 'Workspace'>
 
-export const openTrace = async (
-  { FileSystem, Main, Workspace }: TraceFileApi,
-  name: string,
-  trace: string,
-): Promise<void> => {
+export const openTrace = async ({ FileSystem, Main, Workspace }: TraceFileApi, name: string, trace: string): Promise<void> => {
   const directory = await FileSystem.getTmpDir()
   const uri = `${directory}/${name}.trace`
   await FileSystem.writeFile(uri, trace)
@@ -27,13 +23,7 @@ export const expectTraceError = async (
   await expect(error).toContainText(`Error: ${message}`)
 }
 
-export const expectUnreadableTraceError = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Workspace,
-}: TraceAssertionApi): Promise<void> => {
+export const expectUnreadableTraceError = async ({ expect, FileSystem, Locator, Main, Workspace }: TraceAssertionApi): Promise<void> => {
   const directory = await FileSystem.getTmpDir()
   await Workspace.setUri(directory)
   await Main.openUri(`${directory}/missing.trace`)

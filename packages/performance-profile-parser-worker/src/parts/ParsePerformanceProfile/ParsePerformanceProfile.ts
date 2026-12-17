@@ -169,13 +169,7 @@ const addEndEvent = (record: EventRecord, state: ParseState, name: string, end: 
   state.events.push(createProfileEvent(state, record, name, begin.start, end - begin.start, begin.category))
 }
 
-const addCompleteEvent = (
-  record: EventRecord,
-  state: ParseState,
-  name: string,
-  start: number,
-  category: string,
-): void => {
+const addCompleteEvent = (record: EventRecord, state: ParseState, name: string, start: number, category: string): void => {
   const duration = requireNumber(record.raw.dur, 'dur')
   if (duration < 0) {
     throw new TypeError(`Performance trace event ${name} duration must be non-negative`)
@@ -212,7 +206,7 @@ const processRecord = (record: EventRecord, state: ParseState): void => {
 }
 
 const getDuration = (events: readonly PerformanceProfileEvent[]): number => {
-  const first = events[0]
+  const first = events.at(0)
   let start = first?.start ?? 0
   let end = start
   for (const event of events) {
@@ -248,6 +242,6 @@ export const parsePerformanceProfile = (content: string): PerformanceProfile => 
   if (state.events.length === 0) {
     throw new TypeError('Performance trace contains no supported timeline events')
   }
-  state.events.sort((left, right) => left.start - right.start)
-  return { duration: getDuration(state.events), events: state.events, ignoredEventCount: state.ignoredEventCount }
+  const events = state.events.toSorted((left, right) => left.start - right.start)
+  return { duration: getDuration(events), events, ignoredEventCount: state.ignoredEventCount }
 }

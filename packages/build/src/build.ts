@@ -40,10 +40,7 @@ await Promise.all([
     path.join(root, 'packages', 'performance-profile-parser-worker', 'src', 'performanceProfileParserWorkerMain.ts'),
     path.join(output, 'dist', 'performanceProfileParserWorkerMain.js'),
   ),
-  bundleEntry(
-    path.join(extension, 'src', 'performanceProfileViewMain.ts'),
-    path.join(output, 'dist', 'performanceProfileViewMain.js'),
-  ),
+  bundleEntry(path.join(extension, 'src', 'performanceProfileViewMain.ts'), path.join(output, 'dist', 'performanceProfileViewMain.js')),
 ])
 
 await packageExtension({

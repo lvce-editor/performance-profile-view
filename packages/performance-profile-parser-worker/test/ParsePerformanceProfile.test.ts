@@ -49,9 +49,7 @@ test('rejects empty and unsupported traces', () => {
 })
 
 test('rejects invalid event timestamps', () => {
-  expect(() => parsePerformanceProfile('[{"name":"work","ph":"X","ts":"soon","dur":1}]')).toThrow(
-    'ts must be a finite number',
-  )
+  expect(() => parsePerformanceProfile('[{"name":"work","ph":"X","ts":"soon","dur":1}]')).toThrow('ts must be a finite number')
 })
 
 test('keeps large event streams in timestamp order', () => {

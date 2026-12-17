@@ -54,9 +54,7 @@ const summaryNode = { childCount: 1, className: 'PerformanceProfileSummary', typ
 const noticeNode = { childCount: 1, className: 'PerformanceProfileNotice', type: VirtualDomElements.Div }
 
 const renderEvent = (event: PerformanceProfileEvent, traceStart: number, traceDuration: number): VirtualDomNode[] => {
-  const detail = event.category
-    ? `${event.processName} · ${event.threadName} · ${event.category}`
-    : `${event.processName} · ${event.threadName}`
+  const detail = event.category ? `${event.processName} · ${event.threadName} · ${event.category}` : `${event.processName} · ${event.threadName}`
   const left = Math.min(100, Math.max(0, ((event.start - traceStart) / traceDuration) * 100))
   const width = Math.min(100 - left, Math.max(0.5, (event.duration / traceDuration) * 100))
   return [
@@ -83,11 +81,7 @@ const renderEvent = (event: PerformanceProfileEvent, traceStart: number, traceDu
   ]
 }
 
-const renderEventGroups = (
-  events: readonly PerformanceProfileEvent[],
-  traceStart: number,
-  traceDuration: number,
-): VirtualDomNode[] => {
+const renderEventGroups = (events: readonly PerformanceProfileEvent[], traceStart: number, traceDuration: number): VirtualDomNode[] => {
   const nodes: VirtualDomNode[] = []
   for (let start = 0; start < events.length; start += 100) {
     const group = events.slice(start, start + 100)
@@ -101,9 +95,7 @@ const render = (profile: PerformanceProfile, filter: string): readonly VirtualDo
   const query = filter.toLowerCase()
   const matchingEvents = query
     ? profile.events.filter((event) =>
-        [event.name, event.category, event.processName, event.threadName, event.source ?? ''].some((value) =>
-          value.toLowerCase().includes(query),
-        ),
+        [event.name, event.category, event.processName, event.threadName, event.source ?? ''].some((value) => value.toLowerCase().includes(query)),
       )
     : profile.events
   const visibleEvents = matchingEvents.slice(0, 5000)
@@ -125,10 +117,7 @@ const render = (profile: PerformanceProfile, filter: string): readonly VirtualDo
         value: filter,
       },
     ],
-    [
-      { ...noticeNode, className: 'PerformanceProfileFilterStatus' },
-      text(UiStrings.matchingEvents(matchingEvents.length)),
-    ],
+    [{ ...noticeNode, className: 'PerformanceProfileFilterStatus' }, text(UiStrings.matchingEvents(matchingEvents.length))],
     ...(profile.ignoredEventCount ? [[noticeNode, text(UiStrings.omittedEvents(profile.ignoredEventCount))]] : []),
     [
       {
@@ -142,10 +131,7 @@ const render = (profile: PerformanceProfile, filter: string): readonly VirtualDo
       ? [[noticeNode, text(UiStrings.visibleEvents(visibleEvents.length, matchingEvents.length))]]
       : []),
   ]
-  return [
-    { childCount: parts.length, className: 'PerformanceProfileView', type: VirtualDomElements.Div },
-    ...parts.flat(),
-  ]
+  return [{ childCount: parts.length, className: 'PerformanceProfileView', type: VirtualDomElements.Div }, ...parts.flat()]
 }
 
 export const createInstanceWithDependencies = async (
