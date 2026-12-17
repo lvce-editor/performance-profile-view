@@ -169,13 +169,7 @@ const addEndEvent = (record: EventRecord, state: ParseState, name: string, end: 
   state.events.push(createProfileEvent(state, record, name, begin.start, end - begin.start, begin.category))
 }
 
-const addCompleteEvent = (
-  record: EventRecord,
-  state: ParseState,
-  name: string,
-  start: number,
-  category: string,
-): void => {
+const addCompleteEvent = (record: EventRecord, state: ParseState, name: string, start: number, category: string): void => {
   const duration = requireNumber(record.raw.dur, 'dur')
   if (duration < 0) {
     throw new TypeError(`Performance trace event ${name} duration must be non-negative`)

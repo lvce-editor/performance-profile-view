@@ -13,16 +13,12 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
       traceEvents: [...events, { args: { data: { url: source } }, dur: 981, name: 'FunctionCall', ph: 'X', ts: 6000 }],
     }),
   )
-  const states = (await Command.execute('Viewlet.getAllStates')) as Record<
-    string,
-    { readonly uid: number; readonly viewId?: string }
-  >
+  const states = (await Command.execute('Viewlet.getAllStates')) as Record<string, { readonly uid: number; readonly viewId?: string }>
   const view = Object.values(states).find(({ viewId }) => viewId === 'builtin.performance-profile-view')
   if (!view) {
     throw new Error('Performance profile view was not created')
   }
-  const filter = (value: string): Promise<unknown> =>
-    Command.execute('Viewlet.executeViewletCommand', view.uid, 'handleInput', 'filter', value)
+  const filter = (value: string): Promise<unknown> => Command.execute('Viewlet.executeViewletCommand', view.uid, 'handleInput', 'filter', value)
   await filter('ESLINT')
   const performanceProfileFilterStatus = Locator('.PerformanceProfileFilterStatus')
   await expect(performanceProfileFilterStatus).toContainText('1 matching events')

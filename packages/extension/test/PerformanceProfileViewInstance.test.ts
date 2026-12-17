@@ -36,9 +36,7 @@ test('renders trace event labels and remembers the opened URI', async () => {
   expect(nodes.some((node) => 'className' in node && node.className === 'PerformanceProfileView')).toBe(true)
   expect(nodes.some((node) => 'className' in node && node.className === 'PerformanceProfileEventName')).toBe(true)
   expect(nodes.some((node) => 'text' in node && node.text === 'Lint workspace')).toBe(true)
-  expect(
-    nodes.some((node) => 'text' in node && typeof node.text === 'string' && node.text.includes('ESLint worker')),
-  ).toBe(true)
+  expect(nodes.some((node) => 'text' in node && typeof node.text === 'string' && node.text.includes('ESLint worker'))).toBe(true)
   instance.handleEvent?.({ type: 'click' })
   instance.dispose?.()
 })
@@ -66,19 +64,13 @@ test('bounds DOM rendering for large traces and supports a missing URI', async (
   })
   const nodes = instance.render()
   expect(nodes.filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent')).toHaveLength(5000)
-  expect(
-    nodes.some((node) => 'text' in node && typeof node.text === 'string' && node.text.includes('first 5,000 events')),
-  ).toBe(true)
+  expect(nodes.some((node) => 'text' in node && typeof node.text === 'string' && node.text.includes('first 5,000 events'))).toBe(true)
   instance.handleEvent?.({ name: 'filter', type: 'input', value: 'EVENT 5000' })
   const filtered = instance.render()
   expect(filtered.filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent')).toHaveLength(1)
   expect(filtered.some((node) => 'text' in node && node.text === 'event 5000')).toBe(true)
   instance.handleEvent?.({ name: 'filter', type: 'input', value: 'no matching event' })
-  expect(
-    instance.render().filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent'),
-  ).toHaveLength(0)
+  expect(instance.render().filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent')).toHaveLength(0)
   instance.handleEvent?.({ name: 'filter', type: 'input', value: '' })
-  expect(
-    instance.render().filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent'),
-  ).toHaveLength(5000)
+  expect(instance.render().filter((node) => 'className' in node && node.className === 'PerformanceProfileEvent')).toHaveLength(5000)
 })
