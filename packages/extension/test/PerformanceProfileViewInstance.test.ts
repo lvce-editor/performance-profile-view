@@ -31,7 +31,7 @@ test('renders trace event labels and remembers the opened URI', async () => {
     },
   )
 
-  expect(instance.saveState()).toEqual({ uri: '/profiles/eslint.trace' })
+  expect(instance.saveState()).toStrictEqual({ uri: '/profiles/eslint.trace' })
   const nodes = instance.render()
   expect(nodes.some((node) => 'className' in node && node.className === 'PerformanceProfileView')).toBe(true)
   expect(nodes.some((node) => 'className' in node && node.className === 'PerformanceProfileEventName')).toBe(true)

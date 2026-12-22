@@ -11,7 +11,7 @@ test('parses complete events and thread metadata', () => {
     }),
   )
   expect(profile.duration).toBe(2500)
-  expect(profile.events).toEqual([
+  expect(profile.events).toStrictEqual([
     {
       category: 'devtools.timeline',
       duration: 2500,

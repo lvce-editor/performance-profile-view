@@ -6,6 +6,6 @@ const manifest = JSON.parse(readFileSync(new URL('../extension.json', import.met
 test('language contributions have ids', () => {
   const languages = manifest.languages ?? []
   for (const language of languages) {
-    expect(language).toEqual(expect.objectContaining({ id: expect.any(String) }))
+    expect(language).toStrictEqual(expect.objectContaining({ id: expect.any(String) }))
   }
 })
